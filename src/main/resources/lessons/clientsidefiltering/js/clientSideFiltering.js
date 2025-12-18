@@ -1,4 +1,14 @@
 var dataFetched = false;
+function escapeHtml(text) {
+    if (typeof text !== 'string') { return text; }
+    return text.replace(/&/g, '&amp;')
+               .replace(/</g, '&lt;')
+               .replace(/>/g, '&gt;')
+               .replace(/"/g, '&quot;')
+               .replace(/'/g, '&#039;');
+}
+
+
 
 function selectUser() {
 
@@ -24,15 +34,15 @@ function ajaxFunction(userId) {
         html = html + '<td>Salary</td>';
 
         for (var i = 0; i < result.length; i++) {
-            html = html + '<tr id = "' + result[i].UserID + '"</tr>';
-            html = html + '<td>' + result[i].UserID + '</td>';
-            html = html + '<td>' + result[i].FirstName + '</td>';
-            html = html + '<td>' + result[i].LastName + '</td>';
-            html = html + '<td>' + result[i].SSN + '</td>';
-            html = html + '<td>' + result[i].Salary + '</td>';
+            html = html + '<tr id = "' + escapeHtml(result[i].UserID) + '">';
+            html = html + '<td>' + escapeHtml(result[i].UserID) + '</td>';
+            html = html + '<td>' + escapeHtml(result[i].FirstName) + '</td>';
+            html = html + '<td>' + escapeHtml(result[i].LastName) + '</td>';
+            html = html + '<td>' + escapeHtml(result[i].SSN) + '</td>';
+            html = html + '<td>' + escapeHtml(result[i].Salary) + '</td>';
             html = html + '</tr>';
         }
-        html = html + '</tr></table>';
+        html = html + '</table>';
 
         var newdiv = document.createElement("div");
         newdiv.innerHTML = html;
