@@ -60,12 +60,12 @@ define(['jquery',
 					var categoryLessonList = $('<ul>',{class:'slideDown lessonsAndStages',id:catId}); //keepOpen
 					for (var j=0; j < lessons.length;j++) {
 						var lessonItem = $('<li>',{class:'lesson'});
-						var lessonName = polyglot.t(lessons[j].name);
+						var lessonName = _.escape(polyglot.t(lessons[j].name));
 						var lessonId = catId + '-' + GoatUtils.makeId(lessonName);
 						if (this.curLessonLinkId === lessonId) {
 							lessonItem.addClass('selected');
 						}
-						var lessonLink = $('<a>',{href:lessons[j].link,text:lessonName,id:lessonId});
+						var lessonLink = $('<a>',{href:_.escape(lessons[j].link),text:lessonName,id:lessonId});
 						lessonLink.click(_.bind(this.onLessonClick,this,lessonId));
 						lessonItem.append(lessonLink);
 						//check for lab/stages
@@ -76,12 +76,12 @@ define(['jquery',
 						var stages = lessons[j].children;
 						for (k=0; k < stages.length; k++) {
 							var stageItem = $('<li>',{class:'stage'});
-							var stageName = stages[k].name;
+							var stageName = _.escape(stages[k].name);
 							var stageId = lessonId +  '-stage' + k;
 							if (this.curLessonLinkId === stageId) {
 								stageItem.addClass('selected');
 							}
-							var stageLink = $('<a>',{href:stages[k].link,text:stageName,id:stageId});
+							var stageLink = $('<a>',{href:_.escape(stages[k].link),text:stageName,id:stageId});
 							stageLink.click(_.bind(this.onLessonClick,this,stageId));
 							stageItem.append(stageLink);
 							categoryLessonList.append(stageItem);
