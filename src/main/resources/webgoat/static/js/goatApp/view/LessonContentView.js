@@ -100,7 +100,7 @@ define(['jquery',
 
                 var formUrl = $(curForm).attr('action');
                 var formMethod = $(curForm).attr('method');
-                var contentType = ($(curForm).attr('contentType')) ? $(curForm).attr('contentType') : 'application/x-www-form-urlencoded; charset=UTF-8';
+                var contentType = "application/x-www-form-urlencoded; charset=UTF-8";
                 var encType = $(curForm).attr('enctype')
 
                 $.ajax({
