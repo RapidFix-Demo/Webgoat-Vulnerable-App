@@ -11,6 +11,20 @@ define(['jquery',
 		MenuCollection,
 		MenuItemView,
 		GoatUtils) {
+
+	function safeUrl(url) {
+		try {
+			var parsed = new URL(url, window.location.href);
+			// Allow only http and https protocols
+			if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+				return url;
+			}
+		} catch (e) {
+			// URL parsing failed
+		}
+		return '#';
+	}
+
 	return  Backbone.View.extend({
 		el:'#menu-container',
 		//TODO: set template
@@ -65,7 +79,7 @@ define(['jquery',
 						if (this.curLessonLinkId === lessonId) {
 							lessonItem.addClass('selected');
 						}
-						var lessonLink = $('<a>',{href:lessons[j].link,text:lessonName,id:lessonId});
+						var lessonLink = $('<a>',{href:safeUrl(lessons[j].link),text:lessonName,id:lessonId});
 						lessonLink.click(_.bind(this.onLessonClick,this,lessonId));
 						lessonItem.append(lessonLink);
 						//check for lab/stages
@@ -81,7 +95,7 @@ define(['jquery',
 							if (this.curLessonLinkId === stageId) {
 								stageItem.addClass('selected');
 							}
-							var stageLink = $('<a>',{href:stages[k].link,text:stageName,id:stageId});
+							var stageLink = $('<a>',{href:safeUrl(stages[k].link),text:stageName,id:stageId});
 							stageLink.click(_.bind(this.onLessonClick,this,stageId));
 							stageItem.append(stageLink);
 							categoryLessonList.append(stageItem);
