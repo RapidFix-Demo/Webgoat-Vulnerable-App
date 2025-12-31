@@ -77,6 +77,12 @@ public class ProfileZipSlip extends ProfileUploadBase {
       while (entries.hasMoreElements()) {
         ZipEntry e = entries.nextElement();
         File f = new File(tmpZipDirectory.toFile(), e.getName());
+          // Validate that the target file is within the intended directory
+          String canonicalTargetDir = tmpZipDirectory.toFile().getCanonicalPath();
+          String canonicalFilePath = f.getCanonicalPath();
+          if (!canonicalFilePath.startsWith(canonicalTargetDir + File.separator)) {
+              throw new IOException("Zip entry is outside of the target directory: " + e.getName());
+          }
         InputStream is = zip.getInputStream(e);
         Files.copy(is, f.toPath(), StandardCopyOption.REPLACE_EXISTING);
       }
