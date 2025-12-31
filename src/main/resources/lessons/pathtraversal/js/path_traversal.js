@@ -1,11 +1,20 @@
+// Sanitizes input by escaping special HTML characters
+function sanitize(input) {
+    if (typeof input !== 'string') { return input; }
+    return input.replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+}
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
     var formData = new FormData();
     formData.append("uploadedFile", picture);
-    formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
-    formData.append("password", $("#password").val());
+    formData.append("fullName", sanitize($("#fullName").val()));
+    formData.append("email", sanitize($("#email").val()));
+    formData.append("password", sanitize($("#password").val()));
     return formData;
 }
 
@@ -36,9 +45,9 @@ webgoat.customjs.profileUploadRemoveUserInput = function () {
     var picture = document.getElementById("uploadedFileRemoveUserInput").files[0];
     var formData = new FormData();
     formData.append("uploadedFileRemoveUserInput", picture);
-    formData.append("fullName", $("#fullNameRemoveUserInput").val());
-    formData.append("email", $("#emailRemoveUserInput").val());
-    formData.append("password", $("#passwordRemoveUserInput").val());
+    formData.append("fullName", sanitize($("#fullNameRemoveUserInput").val()));
+    formData.append("email", sanitize($("#emailRemoveUserInput").val()));
+    formData.append("password", sanitize($("#passwordRemoveUserInput").val()));
     return formData;
 }
 
