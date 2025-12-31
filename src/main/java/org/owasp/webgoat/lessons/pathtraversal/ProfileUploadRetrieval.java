@@ -97,6 +97,9 @@ public class ProfileUploadRetrieval implements AssignmentEndpoint {
     }
     try {
       var id = request.getParameter("id");
+      if (id != null && (id.contains("..") || new File(id).isAbsolute())) {
+          throw new IllegalArgumentException("Invalid file name provided.");
+      }
       var catPicture =
           new File(catPicturesDirectory, (id == null ? RandomUtils.nextInt(1, 11) : id) + ".jpg");
 
