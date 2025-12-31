@@ -15,6 +15,17 @@ $(document).ready(function () {
 //        )
 //    });
 
+    function escapeHtml(text) {
+        var map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.replace(/[&<>":'']/g, function(m) { return map[m]; });
+    }
+
     var html = '<li class="comment">' +
         '<div class="pull-left">' +
         '<img class="avatar" src="images/avatar1.png" alt="avatar"/>' +
@@ -36,7 +47,7 @@ $(document).ready(function () {
             for (var i = 0; i < result.length; i++) {
                 var comment = html.replace('USER', result[i].user);
                 comment = comment.replace('DATETIME', result[i].dateTime);
-                comment = comment.replace('COMMENT', result[i].text);
+                comment = comment.replace('COMMENT', escapeHtml(result[i].text));
                 comment = comment.replace('STARS', result[i].stars)
                 $("#list").append(comment);
             }
