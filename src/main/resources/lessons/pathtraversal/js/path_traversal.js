@@ -4,7 +4,9 @@ webgoat.customjs.profileUpload = function () {
     var formData = new FormData();
     formData.append("uploadedFile", picture);
     formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
+    var email = $("#email").val();
+    var sanitizedEmail = $('<div>').text(email).html();
+    formData.append("email", sanitizedEmail);
     formData.append("password", $("#password").val());
     return formData;
 }
