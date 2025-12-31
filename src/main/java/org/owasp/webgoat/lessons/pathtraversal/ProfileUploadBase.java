@@ -49,6 +49,11 @@ public class ProfileUploadBase implements AssignmentEndpoint {
 
     try {
       var uploadedFile = new File(uploadDirectory, fullName);
+      String canonicalUploadDir = uploadDirectory.getCanonicalPath();
+      String canonicalUploadedFile = uploadedFile.getCanonicalPath();
+      if (!canonicalUploadedFile.startsWith(canonicalUploadDir + File.separator)) {
+          return failed(this).feedback("path-traversal-invalid-directory").build();
+      }
       uploadedFile.createNewFile();
       FileCopyUtils.copy(file.getBytes(), uploadedFile);
 
