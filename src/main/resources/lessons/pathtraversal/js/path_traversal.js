@@ -11,7 +11,11 @@ webgoat.customjs.profileUpload = function () {
 
 webgoat.customjs.profileUploadCallback = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("preview").src = "data:image/png;base64," + result;
+        if (/^[A-Za-z0-9+/=]+$/.test(result)) {
+            document.getElementById("preview").src = "data:image/png;base64," + result;
+        } else {
+            document.getElementById("preview").src = "/path/to/safe-placeholder.png";
+        }
     });
 }
 
@@ -27,7 +31,11 @@ webgoat.customjs.profileUploadFix = function () {
 
 webgoat.customjs.profileUploadCallbackFix = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("previewFix").src = "data:image/png;base64," + result;
+        if (/^[A-Za-z0-9+/=]+$/.test(result)) {
+            document.getElementById("previewFix").src = "data:image/png;base64," + result;
+        } else {
+            document.getElementById("previewFix").src = "/path/to/safe-placeholder.png";
+        }
     });
 }
 
