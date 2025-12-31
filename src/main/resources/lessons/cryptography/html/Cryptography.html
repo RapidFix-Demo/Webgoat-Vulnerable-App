@@ -10,7 +10,11 @@ function initialise() {
 	$("#sha256token").load('crypto/hashing/sha256');
 	$("#md5token").load('crypto/hashing/md5');
 	$("#basicauthtoken").load('crypto/encoding/basic');
-	$("#privatekey").load('crypto/signing/getprivate');
+	$("#privatekey").load('crypto/signing/getprivate', function(response, status, xhr) {
+	    // Sanitize the response by encoding it to plain text (this prevents XSS via malicious content)
+	    var safeContent = $('<div>').text(response).html();
+	    $(this).html(safeContent);
+	});
 }
 $(document).ready(initialise);
 </script>
