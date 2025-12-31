@@ -15,5 +15,5 @@ $(document).ready( () => {
 function ace_collect() {
     var editor = ace.edit("editor");
     var code = editor.getValue();
-    return code;
+    return $('<div>').text(code).html();
 }
