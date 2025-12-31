@@ -7,10 +7,18 @@
  * JavaScript to load initial assignment tokens
  */
 function initialise() {
-	$("#sha256token").load('crypto/hashing/sha256');
-	$("#md5token").load('crypto/hashing/md5');
-	$("#basicauthtoken").load('crypto/encoding/basic');
-	$("#privatekey").load('crypto/signing/getprivate');
+	$("#sha256token").load('crypto/hashing/sha256', function(response, status, xhr) {
+		$(this).text(response);
+	});
+	$("#md5token").load('crypto/hashing/md5', function(response, status, xhr) {
+		$(this).text(response);
+	});
+	$("#basicauthtoken").load('crypto/encoding/basic', function(response, status, xhr) {
+		$(this).text(response);
+	});
+	$("#privatekey").load('crypto/signing/getprivate', function(response, status, xhr) {
+		$(this).text(response);
+	});
 }
 $(document).ready(initialise);
 </script>
