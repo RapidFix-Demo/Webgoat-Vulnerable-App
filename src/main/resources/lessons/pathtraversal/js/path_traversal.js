@@ -51,13 +51,21 @@ webgoat.customjs.profileUploadCallbackRemoveUserInput = function () {
 
 webgoat.customjs.profileUploadCallbackRetrieval = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("previewRetrieval").src = "data:image/png;base64," + result;
+        if(result.startsWith("http://") || result.startsWith("https://")){
+            console.error("Invalid image data for profile picture");
+        } else {
+            document.getElementById("previewRetrieval").src = "data:image/png;base64," + result;
+        }
     });
 }
 
 function newRandomPicture() {
     $.get("PathTraversal/random-picture", function (result, status) {
-        document.getElementById("randomCatPicture").src = "data:image/png;base64," + result;
+        if(result.startsWith("http://") || result.startsWith("https://")){
+            console.error("Invalid image data for random picture");
+        } else {
+            document.getElementById("randomCatPicture").src = "data:image/png;base64," + result;
+        }
     });
 }
 
