@@ -135,11 +135,13 @@ public class SqlInjectionLesson8 implements AssignmentEndpoint {
     String time = sdf.format(cal.getTime());
 
     String logQuery =
-        "INSERT INTO access_log (time, action) VALUES ('" + time + "', '" + action + "')";
+        "INSERT INTO access_log (time, action) VALUES (?, ?)";
 
     try {
-      Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);
-      statement.executeUpdate(logQuery);
+      PreparedStatement preparedStatement = connection.prepareStatement(logQuery);
+      preparedStatement.setString(1, time);
+      preparedStatement.setString(2, action);
+      preparedStatement.executeUpdate();
     } catch (SQLException e) {
       System.err.println(e.getMessage());
     }
