@@ -1,10 +1,18 @@
 // need custom js for this?
+// helper function to escape HTML characters
+function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#39;'); // Replace placeholder values if needed
+}
 
 webgoat.customjs.idorViewProfile = function(data) {
     webgoat.customjs.jquery('#idor-profile').html(
-        'name:' + data.name + '<br/>'+
-        'color:' + data.color + '<br/>'+
-        'size:' + data.size + '<br/>'
+        'name:' + escapeHtml(data.name) + '<br/>'+
+        'color:' + escapeHtml(data.color) + '<br/>'+
+        'size:' + escapeHtml(data.size) + '<br/>'
     );
 }
 
