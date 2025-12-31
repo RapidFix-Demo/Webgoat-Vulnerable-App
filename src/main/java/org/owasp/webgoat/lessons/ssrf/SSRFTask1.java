@@ -15,9 +15,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 @RestController
 @AssignmentHints({"ssrf.hint1", "ssrf.hint2"})
 public class SSRFTask1 implements AssignmentEndpoint {
+  private static final Logger LOGGER = Logger.getLogger(SSRFTask1.class.getName());
 
   @PostMapping("/SSRF/task1")
   @ResponseBody
@@ -44,7 +48,7 @@ public class SSRFTask1 implements AssignmentEndpoint {
         return failed(this).feedback("ssrf.failure").output(html.toString()).build();
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      LOGGER.log(Level.SEVERE, "An error occurred in SSRFTask1", e);
       return failed(this).output(e.getMessage()).build();
     }
   }
