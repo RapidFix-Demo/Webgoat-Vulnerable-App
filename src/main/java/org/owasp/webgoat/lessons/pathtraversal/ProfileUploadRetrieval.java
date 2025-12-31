@@ -100,7 +100,19 @@ public class ProfileUploadRetrieval implements AssignmentEndpoint {
       var catPicture =
           new File(catPicturesDirectory, (id == null ? RandomUtils.nextInt(1, 11) : id) + ".jpg");
 
-      if (catPicture.getName().toLowerCase().contains("path-traversal-secret.jpg")) {
+      try {
+            File baseDir = catPicturesDirectory;
+            String basePath = baseDir.getCanonicalPath();
+            String catPicCanonicalPath = catPicture.getCanonicalPath();
+            if (!catPicCanonicalPath.startsWith(basePath + File.separator)) {
+                throw new SecurityException("Access to file outside the allowed directory is forbidden");
+            }
+        } catch (IOException e) {
+            log.error("Error resolving canonical path", e);
+            throw new SecurityException("Error validating file path");
+        }
+
+if (catPicture.getName().toLowerCase().contains("path-traversal-secret.jpg")) {
         return ResponseEntity.ok()
             .contentType(MediaType.parseMediaType(MediaType.IMAGE_JPEG_VALUE))
             .body(FileCopyUtils.copyToByteArray(catPicture));
