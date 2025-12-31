@@ -1,3 +1,8 @@
+function escapeHtml(text) {
+    var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return text ? text.replace(/[&<>\"]|'/g, function(m) { return map[m]; }) : text;
+}
+
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
@@ -19,9 +24,9 @@ webgoat.customjs.profileUploadFix = function () {
     var picture = document.getElementById("uploadedFileFix").files[0];
     var formData = new FormData();
     formData.append("uploadedFileFix", picture);
-    formData.append("fullNameFix", $("#fullNameFix").val());
-    formData.append("emailFix", $("#emailFix").val());
-    formData.append("passwordFix", $("#passwordFix").val());
+    formData.append("fullNameFix", escapeHtml($("#fullNameFix").val()));
+    formData.append("emailFix", escapeHtml($("#emailFix").val()));
+    formData.append("passwordFix", escapeHtml($("#passwordFix").val()));
     return formData;
 }
 
