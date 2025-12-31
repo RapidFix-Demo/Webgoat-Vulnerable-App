@@ -8,7 +8,10 @@
  */
 function initialise() {
 	$("#sha256token").load('crypto/hashing/sha256');
-	$("#md5token").load('crypto/hashing/md5');
+	$("#md5token").load('crypto/hashing/md5', function(response, status, xhr) {
+	    // Replace the element's content with escaped text to neutralize potential scripts
+	    $(this).text(response);
+	});
 	$("#basicauthtoken").load('crypto/encoding/basic');
 	$("#privatekey").load('crypto/signing/getprivate');
 }
