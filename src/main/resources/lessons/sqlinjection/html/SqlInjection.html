@@ -112,7 +112,11 @@
         <input id="preview-input" type="text" name="username" val=""/>
         <div class="listingblock">
             <div class="content">
-                <pre>"SELECT * FROM users WHERE name = '<span id="input-preview" style="font-weight: bold;"></span>'";</pre>
+                <pre class="python">"SELECT * FROM users WHERE name = ?"</pre>
+                <!-- Example call site update: -->
+                <pre class="python">
+                cursor.execute(query, (username,))  # Replace 'username' with the actual variable holding user input
+                </pre>
             </div>
         </div>
         <script>
