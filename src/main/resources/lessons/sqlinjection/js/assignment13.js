@@ -1,3 +1,12 @@
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 $(function () {
     $('.col-check').hide();
     $('#btn-admin').on('click', function () {
@@ -50,10 +59,10 @@ function getServers(column) {
             }
             server = server.replace('ONLINE', status);
             server = server.replace('STATUS', status);
-            server = server.replace('HOSTNAME', result[i].hostname);
-            server = server.replace('IP', result[i].ip);
-            server = server.replace('MAC', result[i].mac);
-            server = server.replace('DESCRIPTION', result[i].description);
+            server = server.replace('HOSTNAME', escapeHTML(result[i].hostname));
+            server = server.replace('IP', escapeHTML(result[i].ip));
+            server = server.replace('MAC', escapeHTML(result[i].mac));
+            server = server.replace('DESCRIPTION', escapeHTML(result[i].description));
             $("#servers").append(server);
         }
 
