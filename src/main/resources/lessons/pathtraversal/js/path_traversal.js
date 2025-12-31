@@ -11,7 +11,11 @@ webgoat.customjs.profileUpload = function () {
 
 webgoat.customjs.profileUploadCallback = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("preview").src = "data:image/png;base64," + result;
+        if (result.indexOf('http:') === 0 || result.indexOf('https:') === 0 || result.indexOf('//') === 0) {
+    console.error('Invalid redirect target detected.');
+    return;
+}
+document.getElementById("preview").src = "data:image/png;base64," + result;
     });
 }
 
