@@ -1,3 +1,7 @@
+function escapeHtml(unsafe) {
+    return $('<div/>').text(unsafe).html();
+}
+
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
@@ -5,7 +9,7 @@ webgoat.customjs.profileUpload = function () {
     formData.append("uploadedFile", picture);
     formData.append("fullName", $("#fullName").val());
     formData.append("email", $("#email").val());
-    formData.append("password", $("#password").val());
+    formData.append("password", escapeHtml($("#password").val()));
     return formData;
 }
 
@@ -67,6 +71,6 @@ webgoat.customjs.profileZipSlip = function () {
     formData.append("uploadedFileZipSlip", picture);
     formData.append("fullName", $("#fullNameZipSlip").val());
     formData.append("email", $("#emailZipSlip").val());
-    formData.append("password", $("#passwordZipSlip").val());
+    formData.append("password", escapeHtml($("#passwordZipSlip").val()));
     return formData;
 }
