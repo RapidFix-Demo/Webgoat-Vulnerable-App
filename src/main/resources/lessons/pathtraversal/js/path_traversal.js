@@ -1,10 +1,23 @@
+function sanitize(input) {
+    return input.replace(/[&<>"'/]/g, function(c) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+            '/': '&#x2F;'
+        }[c];
+    });
+}
+
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
     var formData = new FormData();
     formData.append("uploadedFile", picture);
     formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
+    formData.append("email", sanitize($("#email").val()));
     formData.append("password", $("#password").val());
     return formData;
 }
@@ -66,7 +79,7 @@ webgoat.customjs.profileZipSlip = function () {
     var formData = new FormData();
     formData.append("uploadedFileZipSlip", picture);
     formData.append("fullName", $("#fullNameZipSlip").val());
-    formData.append("email", $("#emailZipSlip").val());
+    formData.append("email", sanitize($("#emailZipSlip").val()));
     formData.append("password", $("#passwordZipSlip").val());
     return formData;
 }
