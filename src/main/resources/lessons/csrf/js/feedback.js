@@ -3,5 +3,5 @@ webgoat.customjs.feedback = function() {
     $('#csrf-feedback').find('input, textarea, select').each(function(i, field) {
         data[field.name] = field.value;
     });
-    return JSON.stringify(data);
+    return "while(1);" + JSON.stringify(data);
 }
