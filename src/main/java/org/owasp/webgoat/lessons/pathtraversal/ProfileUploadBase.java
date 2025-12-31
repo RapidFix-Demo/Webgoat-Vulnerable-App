@@ -109,8 +109,14 @@ public class ProfileUploadBase implements AssignmentEndpoint {
           .findFirst()
           .map(
               file -> {
-                try (var inputStream = new FileInputStream(profileDirectoryFiles[0])) {
-                  return Base64.getEncoder().encode(FileCopyUtils.copyToByteArray(inputStream));
+                try {
+                  // Validate that the file is within the allowed directory
+                  if (!file.getCanonicalPath().startsWith(profilePictureDirectory.getCanonicalPath())) {
+                    return defaultImage(); // Alternatively, throw an exception if preferred
+                  }
+                  try (var inputStream = new FileInputStream(file)) { // Use 'file' instead of profileDirectoryFiles[0]
+                    return Base64.getEncoder().encode(FileCopyUtils.copyToByteArray(inputStream));
+                  }
                 } catch (IOException e) {
                   return defaultImage();
                 }
