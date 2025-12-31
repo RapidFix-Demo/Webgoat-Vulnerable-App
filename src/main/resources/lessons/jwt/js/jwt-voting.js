@@ -1,4 +1,15 @@
+// Helper function to escape HTML to prevent XSS vulnerability
+function escapeHtml(text) {
+    var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return text ? text.toString().replace(/[&<>"']/g, function(m) { return map[m]; }) : text;
+}
+
 $(document).ready(function () {
+    // Helper function to escape HTML to prevent XSS vulnerability
+    function escapeHtml(text) {
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+        return text ? text.toString().replace(/[&<>"]/g, function(m) { return map[m]; }) : text;
+    }
     loginVotes('Guest');
 })
 
@@ -42,7 +53,7 @@ function getVotings() {
     $("#votesList").empty();
     $.get("JWT/votings", function (result, status) {
         for (var i = 0; i < result.length; i++) {
-            var voteTemplate = html.replace('IMAGE_SMALL', result[i].imageSmall);
+            var voteTemplate = html.replace('IMAGE_SMALL', escapeHtml(result[i].imageSmall));
             if (i === 0) {
                 voteTemplate = voteTemplate.replace('ACTIVE', 'active');
                 voteTemplate = voteTemplate.replace('BUTTON', 'btn-default');
@@ -50,10 +61,10 @@ function getVotings() {
                 voteTemplate = voteTemplate.replace('ACTIVE', '');
                 voteTemplate = voteTemplate.replace('BUTTON', 'btn-primary');
             }
-            voteTemplate = voteTemplate.replace(/TITLE/g, result[i].title);
-            voteTemplate = voteTemplate.replace('INFORMATION', result[i].information || '');
-            voteTemplate = voteTemplate.replace('NO_VOTES', result[i].numberOfVotes || '');
-            voteTemplate = voteTemplate.replace('AVERAGE', result[i].average || '');
+            voteTemplate = voteTemplate.replace(/TITLE/g, escapeHtml(result[i].title));
+            voteTemplate = voteTemplate.replace('INFORMATION', escapeHtml(result[i].information || ''));
+            voteTemplate = voteTemplate.replace('NO_VOTES', escapeHtml(result[i].numberOfVotes || ''));
+            voteTemplate = voteTemplate.replace('AVERAGE', escapeHtml(result[i].average || ''));
 
             var hidden = (result[i].numberOfVotes === undefined ? 'hidden' : '');
             voteTemplate = voteTemplate.replace(/HIDDEN_VIEW_VOTES/g, hidden);
