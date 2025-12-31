@@ -44,14 +44,22 @@ webgoat.customjs.profileUploadRemoveUserInput = function () {
 
 webgoat.customjs.profileUploadCallbackRemoveUserInput = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("previewRemoveUserInput").src = "data:image/png;base64," + result;
+        if (/^[A-Za-z0-9+/=]+$/.test(result)) {
+                document.getElementById("previewRemoveUserInput").src = "data:image/png;base64," + result;
+            } else {
+                console.error("Invalid image data");
+            }
     });
 }
 
 
 webgoat.customjs.profileUploadCallbackRetrieval = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("previewRetrieval").src = "data:image/png;base64," + result;
+        if (/^[A-Za-z0-9+/=]+$/.test(result)) {
+                document.getElementById("previewRetrieval").src = "data:image/png;base64," + result;
+            } else {
+                console.error("Invalid image data");
+            }
     });
 }
 
