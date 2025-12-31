@@ -3,9 +3,9 @@ webgoat.customjs.profileUpload = function () {
     var picture = document.getElementById("uploadedFile").files[0];
     var formData = new FormData();
     formData.append("uploadedFile", picture);
-    formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
-    formData.append("password", $("#password").val());
+    formData.append("fullName", $('<div>').text($("#fullName").val()).html());
+    formData.append("email", $('<div>').text($("#email").val()).html());
+    formData.append("password", $('<div>').text($("#password").val()).html());
     return formData;
 }
 
@@ -19,9 +19,9 @@ webgoat.customjs.profileUploadFix = function () {
     var picture = document.getElementById("uploadedFileFix").files[0];
     var formData = new FormData();
     formData.append("uploadedFileFix", picture);
-    formData.append("fullNameFix", $("#fullNameFix").val());
-    formData.append("emailFix", $("#emailFix").val());
-    formData.append("passwordFix", $("#passwordFix").val());
+    formData.append("fullNameFix", $('<div>').text($("#fullNameFix").val()).html());
+    formData.append("emailFix", $('<div>').text($("#emailFix").val()).html());
+    formData.append("passwordFix", $('<div>').text($("#passwordFix").val()).html());
     return formData;
 }
 
