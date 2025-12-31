@@ -44,6 +44,10 @@ webgoat.customjs.profileUploadRemoveUserInput = function () {
 
 webgoat.customjs.profileUploadCallbackRemoveUserInput = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
+        if(result.indexOf("http://") === 0 || result.indexOf("https://") === 0) {
+            console.error("Open Redirect attempt prevented.");
+            return;
+        }
         document.getElementById("previewRemoveUserInput").src = "data:image/png;base64," + result;
     });
 }
@@ -51,6 +55,10 @@ webgoat.customjs.profileUploadCallbackRemoveUserInput = function () {
 
 webgoat.customjs.profileUploadCallbackRetrieval = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
+        if(result.indexOf("http://") === 0 || result.indexOf("https://") === 0) {
+            console.error("Open Redirect attempt prevented.");
+            return;
+        }
         document.getElementById("previewRetrieval").src = "data:image/png;base64," + result;
     });
 }
