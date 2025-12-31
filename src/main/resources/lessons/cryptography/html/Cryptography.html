@@ -2,15 +2,24 @@
 
 <html xmlns:th="http://www.thymeleaf.org">
 <header>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
 <script>
 /**
  * JavaScript to load initial assignment tokens
  */
 function initialise() {
-	$("#sha256token").load('crypto/hashing/sha256');
-	$("#md5token").load('crypto/hashing/md5');
-	$("#basicauthtoken").load('crypto/encoding/basic');
-	$("#privatekey").load('crypto/signing/getprivate');
+	$("#sha256token").load('crypto/hashing/sha256', function(responseText) {
+		$(this).html(DOMPurify.sanitize(responseText));
+	});
+	$("#md5token").load('crypto/hashing/md5', function(responseText) {
+		$(this).html(DOMPurify.sanitize(responseText));
+	});
+	$("#basicauthtoken").load('crypto/encoding/basic', function(responseText) {
+		$(this).html(DOMPurify.sanitize(responseText));
+	});
+	$("#privatekey").load('crypto/signing/getprivate', function(responseText) {
+		$(this).html(DOMPurify.sanitize(responseText));
+	});
 }
 $(document).ready(initialise);
 </script>
