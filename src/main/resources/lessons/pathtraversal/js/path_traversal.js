@@ -1,11 +1,20 @@
+function sanitize(input) {
+  return String(input)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
     var formData = new FormData();
     formData.append("uploadedFile", picture);
-    formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
-    formData.append("password", $("#password").val());
+    formData.append("fullName", sanitize($("#fullName").val()));
+    formData.append("email", sanitize($("#email").val()));
+    formData.append("password", sanitize($("#password").val()));
     return formData;
 }
 
@@ -65,8 +74,8 @@ webgoat.customjs.profileZipSlip = function () {
     var picture = document.getElementById("uploadedFileZipSlip").files[0];
     var formData = new FormData();
     formData.append("uploadedFileZipSlip", picture);
-    formData.append("fullName", $("#fullNameZipSlip").val());
-    formData.append("email", $("#emailZipSlip").val());
-    formData.append("password", $("#passwordZipSlip").val());
+    formData.append("fullName", sanitize($("#fullNameZipSlip").val()));
+    formData.append("email", sanitize($("#emailZipSlip").val()));
+    formData.append("password", sanitize($("#passwordZipSlip").val()));
     return formData;
 }
