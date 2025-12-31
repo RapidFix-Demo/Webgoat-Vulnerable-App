@@ -1,11 +1,21 @@
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// Note: Developers should replace this function with a more robust sanitization library if needed.
 webgoat.customjs.profileUpload = function () {
 
     var picture = document.getElementById("uploadedFile").files[0];
     var formData = new FormData();
     formData.append("uploadedFile", picture);
-    formData.append("fullName", $("#fullName").val());
-    formData.append("email", $("#email").val());
-    formData.append("password", $("#password").val());
+    formData.append("fullName", escapeHtml($("#fullName").val()));
+    formData.append("email", escapeHtml($("#email").val()));
+    formData.append("password", escapeHtml($("#password").val()));
     return formData;
 }
 
@@ -65,8 +75,8 @@ webgoat.customjs.profileZipSlip = function () {
     var picture = document.getElementById("uploadedFileZipSlip").files[0];
     var formData = new FormData();
     formData.append("uploadedFileZipSlip", picture);
-    formData.append("fullName", $("#fullNameZipSlip").val());
-    formData.append("email", $("#emailZipSlip").val());
-    formData.append("password", $("#passwordZipSlip").val());
+    formData.append("fullName", escapeHtml($("#fullNameZipSlip").val()));
+    formData.append("email", escapeHtml($("#emailZipSlip").val()));
+    formData.append("password", escapeHtml($("#passwordZipSlip").val()));
     return formData;
 }
