@@ -46,27 +46,23 @@ public class SqlInjectionLesson8 implements AssignmentEndpoint {
 
   protected AttackResult injectableQueryConfidentiality(String name, String auth_tan) {
     StringBuilder output = new StringBuilder();
-    String query =
-        "SELECT * FROM employees WHERE last_name = '"
-            + name
-            + "' AND auth_tan = '"
-            + auth_tan
-            + "'";
+    String query = "SELECT * FROM employees WHERE last_name = ? AND auth_tan = ?";
 
     try (Connection connection = dataSource.getConnection()) {
       try {
-        Statement statement =
-            connection.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+        PreparedStatement preparedStatement = connection.prepareStatement(query, ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+        preparedStatement.setString(1, name);
+        preparedStatement.setString(2, auth_tan);
+        ResultSet resultSet = preparedStatement.executeQuery();
         log(connection, query);
-        ResultSet results = statement.executeQuery(query);
+        
 
-        if (results.getStatement() != null) {
-          if (results.first()) {
-            output.append(generateTable(results));
-            results.last();
+        if (resultSet.getStatement() != null) {
+          if (resultSet.first()) {
+            output.append(generateTable(resultSet));
+            resultSet.last();
 
-            if (results.getRow() > 1) {
+            if (resultSet.getRow() > 1) {
               // more than one record, the user succeeded
               return success(this)
                   .feedback("sql-injection.8.success")
