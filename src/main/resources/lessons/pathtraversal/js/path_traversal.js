@@ -11,7 +11,12 @@ webgoat.customjs.profileUpload = function () {
 
 webgoat.customjs.profileUploadCallback = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("preview").src = "data:image/png;base64," + result;
+        var pattern = /^[A-Za-z0-9+/]+={0,2}$/;
+        if (pattern.test(result)) {
+            document.getElementById("preview").src = "data:image/png;base64," + result;
+        } else {
+            console.error("Invalid image data received.");
+        }
     });
 }
 
