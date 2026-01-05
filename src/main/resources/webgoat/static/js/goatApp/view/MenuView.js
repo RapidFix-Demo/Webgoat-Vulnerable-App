@@ -11,6 +11,22 @@ define(['jquery',
 		MenuCollection,
 		MenuItemView,
 		GoatUtils) {
+
+		// Helper function to sanitize URLs
+		function sanitizeUrl(url) {
+		    var allowedSchemes = ['http:', 'https:', 'mailto:'];
+		    try {
+		        var parsed = new URL(url, window.location.origin);
+		        if (allowedSchemes.indexOf(parsed.protocol) !== -1) {
+		            return url;
+		        }
+		    } catch (e) {
+		        // If URL parsing fails, fall through
+		    }
+		    // Replace with a safe fallback. Developer: Replace '#' with appropriate safe fallback if needed
+		    return '#';
+		}
+
 	return  Backbone.View.extend({
 		el:'#menu-container',
 		//TODO: set template
@@ -65,7 +81,7 @@ define(['jquery',
 						if (this.curLessonLinkId === lessonId) {
 							lessonItem.addClass('selected');
 						}
-						var lessonLink = $('<a>',{href:lessons[j].link,text:lessonName,id:lessonId});
+						var lessonLink = $('<a>',{href: sanitizeUrl(lessons[j].link),text:lessonName,id:lessonId});
 						lessonLink.click(_.bind(this.onLessonClick,this,lessonId));
 						lessonItem.append(lessonLink);
 						//check for lab/stages
@@ -81,7 +97,7 @@ define(['jquery',
 							if (this.curLessonLinkId === stageId) {
 								stageItem.addClass('selected');
 							}
-							var stageLink = $('<a>',{href:stages[k].link,text:stageName,id:stageId});
+							var stageLink = $('<a>',{href: sanitizeUrl(stages[k].link),text:stageName,id:stageId});
 							stageLink.click(_.bind(this.onLessonClick,this,stageId));
 							stageItem.append(stageLink);
 							categoryLessonList.append(stageItem);
