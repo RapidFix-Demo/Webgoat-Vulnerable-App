@@ -64,7 +64,9 @@ public class VulnerableTaskHolder implements Serializable {
         && taskAction.length() < 22) {
       log.info("about to execute: {}", taskAction);
       try {
-        Process p = Runtime.getRuntime().exec(taskAction);
+        String[] commandParts = taskAction.split(" "); // Splitting command into parts
+        ProcessBuilder pb = new ProcessBuilder(commandParts);
+        Process p = pb.start();
         BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream()));
         String line = null;
         while ((line = in.readLine()) != null) {
