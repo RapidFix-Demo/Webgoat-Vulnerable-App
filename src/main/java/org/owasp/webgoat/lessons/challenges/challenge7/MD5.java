@@ -50,9 +50,9 @@ public class MD5 {
     } else {
       for (String element : args) {
         try {
-          System.out.println(MD5.getHashString(new File(element)) + " " + element);
+          System.out.println(MD5.getHashString(new File(element)));
         } catch (IOException x) {
-          System.err.println(x.getMessage());
+          System.err.println("An error occurred while processing the file.");
         }
       }
     }
