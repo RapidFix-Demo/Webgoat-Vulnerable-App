@@ -50,8 +50,12 @@ public class UserService implements UserDetailsService {
   }
 
   private void createLessonsForUser(WebGoatUser webGoatUser) {
-    jdbcTemplate.execute("CREATE SCHEMA \"" + webGoatUser.getUsername() + "\" authorization dba");
-    flywayLessons.apply(webGoatUser.getUsername()).migrate();
+    String username = webGoatUser.getUsername();
+    if (!username.matches("^[A-Za-z0-9_]+$")) {
+        throw new IllegalArgumentException("Invalid username used in schema creation");
+    }
+    jdbcTemplate.update("CREATE SCHEMA ? authorization dba", username);
+    flywayLessons.apply(username).migrate();
   }
 
   public List<WebGoatUser> getAllUsers() {
