@@ -11,7 +11,8 @@ webgoat.customjs.profileUpload = function () {
 
 webgoat.customjs.profileUploadCallback = function () {
     $.get("PathTraversal/profile-picture", function (result, status) {
-        document.getElementById("preview").src = "data:image/png;base64," + result;
+        var sanitizedResult = DOMPurify.sanitize(result);  // Ensure DOMPurify is imported (e.g. via a <script> tag or ES module import)
+document.getElementById("preview").src = "data:image/png;base64," + sanitizedResult;
     });
 }
 
